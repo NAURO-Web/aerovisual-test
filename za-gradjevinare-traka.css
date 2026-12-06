@@ -1,0 +1,58 @@
+/* Traka „Za građevinske firme“ na glavnoj stranici.
+   Sve klase počinju sa .gf-traka i ne utiču na ostatak sajta (style.css je netaknut). */
+.gf-traka{
+  background:#edf3fa;
+  border-bottom:1px solid #e5e7eb;
+  padding:30px 0;
+}
+.gf-traka-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px 32px;
+  flex-wrap:wrap;
+}
+.gf-traka-eyebrow{
+  margin:0 0 6px;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#1f51db;
+}
+.gf-traka-title{
+  margin:0 0 6px;
+  font-size:22px;
+  font-weight:700;
+  color:#0f172a;
+}
+.gf-traka-text{
+  margin:0;
+  font-size:16px;
+  line-height:1.5;
+  color:#5b6475;
+}
+.gf-traka-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 22px;
+  border-radius:999px;
+  background:#1f51db;
+  color:#ffffff;
+  font-weight:700;
+  font-size:15px;
+  box-shadow:0 10px 24px rgba(31,81,219,.25);
+  transition:transform .15s ease, background .15s ease;
+  white-space:nowrap;
+}
+.gf-traka-btn:hover{ background:#1a45bd; transform:translateY(-1px); }
+.gf-traka-btn svg{ transition:transform .15s ease; }
+.gf-traka-btn:hover svg{ transform:translateX(3px); }
+
+@media (max-width: 640px){
+  .gf-traka{ padding:26px 0; }
+  .gf-traka-title{ font-size:19px; }
+  .gf-traka-btn{ width:100%; white-space:normal; text-align:center; }
+}

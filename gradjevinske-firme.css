@@ -1,0 +1,313 @@
+/* =========================================================
+   AeroVisual – stranica za građevinske firme
+   Učitava se SAMO na gradjevinske-firme.html.
+   Glavna stranica (index.html) i dalje koristi samo style.css.
+   ========================================================= */
+:root{
+  --bg:#ffffff;
+  --navy:#121d31;          /* tamna pozadina (hero, kontakt) – iz logotipa */
+  --navy-2:#1b2a46;
+  --panel:#edf3fa;         /* svetla alternativna pozadina sekcija */
+  --border:#e3e8ef;
+  --text:#0f172a;
+  --muted:#5b6475;
+  --accent:#1f51db;        /* AeroVisual plava */
+  --accent-hover:#1a45bd;
+  --accent-light:#8fb0ff;  /* nadnaslovi na tamnoj pozadini */
+  --accent2:#10b981;
+  --shadow:0 6px 20px rgba(15,23,42,.06);
+  --shadow-lg:0 14px 34px rgba(15,23,42,.10);
+  --radius:14px;
+  --radius-lg:18px;
+  --header-h:68px;
+  --font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 12px); }
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img, video{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; }
+.container{ width:min(1120px, 88%); margin:0 auto; }
+
+.skip-link{
+  position:absolute; left:12px; top:-60px; z-index:100;
+  background:var(--accent); color:#fff; padding:10px 14px; border-radius:10px; font-weight:700;
+}
+.skip-link:focus{ top:12px; }
+
+:focus-visible{ outline:3px solid rgba(31,81,219,.45); outline-offset:2px; }
+
+/* ---------- Header ---------- */
+.header{
+  position:sticky; top:0; z-index:60;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:var(--header-h);
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{ display:flex; align-items:center; flex-shrink:0; }
+.brand-logo{
+  height:44px; width:auto;
+  border-radius:8px;
+  object-fit:contain;
+}
+.menu{ display:flex; align-items:center; gap:28px; }
+.menu a{
+  font-size:14px; font-weight:600; color:#111827;
+  padding:6px 0; border-bottom:2px solid transparent;
+  transition:color .15s ease, border-color .15s ease;
+}
+.menu a:hover{ color:var(--accent); }
+.menu a[aria-current="page"]{ color:var(--accent); border-color:var(--accent); }
+.nav-actions{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+
+.nav-toggle{
+  width:42px; height:42px; border-radius:999px;
+  border:1.5px solid #111827; background:#fff; color:#111827;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; padding:0;
+  transition:background .15s ease;
+}
+.nav-toggle:hover{ background:#f3f6fb; }
+.nav-toggle svg{ width:18px; height:18px; }
+.nav-toggle .ico-close{ display:none; }
+.nav-toggle[aria-expanded="true"] .ico-open{ display:none; }
+.nav-toggle[aria-expanded="true"] .ico-close{ display:block; }
+
+.nav-panel{
+  position:absolute; top:100%; right:0; left:0;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  display:none;
+}
+.nav-panel.open{ display:block; }
+.nav-panel-inner{
+  padding:14px 0 20px;
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:4px 24px;
+}
+.nav-panel a{
+  display:block; padding:10px 0;
+  font-weight:600; font-size:15px; color:#111827;
+  border-bottom:1px solid var(--border);
+}
+.nav-panel a:hover{ color:var(--accent); }
+.nav-panel a.nav-panel-highlight{ color:var(--accent); }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px 22px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#fff;
+  font-weight:600; font-size:15px; line-height:1.2;
+  border:1.5px solid var(--accent);
+  cursor:pointer;
+  transition:background .15s ease, transform .15s ease, border-color .15s ease;
+  text-align:center;
+}
+.btn:hover{ background:var(--accent-hover); border-color:var(--accent-hover); transform:translateY(-1px); }
+.btn:active{ transform:none; }
+.btn-small{ padding:10px 18px; font-size:14px; }
+.btn-ghost{
+  background:transparent; color:#fff; border-color:rgba(255,255,255,.75);
+}
+.btn-ghost:hover{ background:rgba(255,255,255,.08); border-color:#fff; }
+
+/* ---------- Typography helpers ---------- */
+.eyebrow{
+  margin:0 0 6px;
+  font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--accent);
+}
+h1, h2, h3{ letter-spacing:-.01em; }
+h2{ margin:0 0 22px; font-size:clamp(26px, 3vw, 32px); line-height:1.2; font-weight:700; color:var(--text); }
+h3{ margin:0 0 8px; font-size:16px; line-height:1.35; font-weight:700; }
+.lead{ font-size:18px; line-height:1.65; margin:0 0 12px; }
+.muted{ color:var(--muted); line-height:1.65; }
+.tiny{ font-size:13px; }
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--navy);
+  color:#fff;
+  padding:44px 0 56px;
+}
+.pill{
+  display:inline-block;
+  margin:0 0 14px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.45);
+  font-size:13px; font-weight:500;
+  color:#fff;
+}
+.hero-title{
+  margin:0 0 14px;
+  font-size:clamp(32px, 5vw, 52px);
+  line-height:1.1;
+  font-weight:700;
+  letter-spacing:-.02em;
+  max-width:1000px;
+}
+.hero-subtitle{
+  margin:0;
+  max-width:540px;
+  font-size:16px; line-height:1.6;
+  color:#cfd6e3;
+}
+.hero-cta{ margin-top:24px; display:flex; gap:12px; flex-wrap:wrap; }
+.chips{ margin:18px 0 0; padding:0; list-style:none; display:flex; gap:8px; flex-wrap:wrap; }
+.chips li{
+  padding:6px 12px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:10px;
+  font-size:13px; color:#e5e9f1;
+}
+
+/* ---------- Sections ---------- */
+.section{ padding:64px 0; }
+.section.alt{ background:var(--panel); }
+.section.tight{ padding-top:24px; }
+
+.grid-3, .grid-4{ display:grid; gap:16px; }
+.grid-3{ grid-template-columns:repeat(3, 1fr); }
+.grid-4{ grid-template-columns:repeat(4, 1fr); }
+
+.card{
+  display:block;
+  padding:20px 18px;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  background:#fff;
+  box-shadow:var(--shadow);
+}
+.card h3{ margin:0 0 8px; font-size:16px; }
+.card p{ margin:0; font-size:14px; color:var(--muted); line-height:1.6; }
+.card-featured{ border:2px solid var(--accent); padding:19px 17px; }
+a.card{ transition:transform .15s ease, box-shadow .15s ease; }
+a.card:hover{ transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+
+/* ---------- Građevinske firme: poređenje ---------- */
+.compare{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.compare figure{ margin:0; }
+.compare-frame{
+  position:relative;
+  aspect-ratio:2/1;
+  border-radius:var(--radius);
+  border:1.5px dashed #b9c6dc;
+  background:#e5ecf6;
+  overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.compare-frame span{ font-size:13px; color:#5b6475; text-align:center; padding:0 12px; }
+.compare-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.compare figcaption{ margin-top:8px; font-size:16px; color:var(--muted); }
+
+/* ---------- Paketi ---------- */
+.price-card{
+  padding:20px 18px;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  background:#fff;
+  box-shadow:var(--shadow);
+  display:flex; flex-direction:column;
+}
+.price-card h3{ margin:0 0 8px; font-size:16px; }
+.price-card p{ margin:0; font-size:14px; color:var(--muted); line-height:1.6; flex:1; }
+.price-card.featured{ border:2px solid var(--accent); padding:19px 17px; }
+.price{ margin:14px 0 0; font-size:26px; font-weight:800; color:var(--text); letter-spacing:-.01em; }
+.price small{ font-size:13px; font-weight:500; color:var(--muted); }
+.price-note{ margin:16px 0 0; font-size:16px; color:var(--muted); }
+.provisional-note{ color:#b45309; }
+
+/* ---------- Kontakt ---------- */
+.contact{ background:var(--navy); color:#fff; padding:64px 0; }
+.contact .eyebrow{ color:var(--accent-light); }
+.contact h2{ color:#fff; max-width:420px; }
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px 56px; align-items:start; }
+.contact-info p{ margin:0 0 18px; color:#d7dce6; font-size:16px; }
+.contact-links{ display:flex; flex-direction:column; gap:4px; color:#d7dce6; font-size:16px; }
+.contact-links a:hover{ color:#fff; text-decoration:underline; }
+.contact-social a{ white-space:nowrap; }
+
+.form{ display:flex; flex-direction:column; gap:14px; }
+.form label{ display:block; font-size:15px; font-weight:500; color:#d7dce6; }
+.form input, .form textarea{
+  width:100%;
+  margin-top:8px;
+  padding:11px 14px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:#fff;
+  color:var(--text);
+  font:inherit; font-size:15px;
+  outline:none;
+}
+.form textarea{ min-height:110px; resize:vertical; }
+.form input:focus, .form textarea:focus{ border-color:var(--accent-light); box-shadow:0 0 0 3px rgba(143,176,255,.35); }
+.form .btn{ align-self:flex-start; margin-top:4px; }
+.form-hint{ margin:0; min-height:20px; font-size:14px; color:#fbbf24; }
+.form-hint.ok{ color:#86efac; }
+
+/* ---------- Footer ---------- */
+.footer{ padding:22px 0 28px; color:var(--muted); font-size:15px; }
+.footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:10px 20px; flex-wrap:wrap; }
+.footer-right{ display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
+.footer a:hover{ color:var(--accent); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px){
+  .grid-4{ grid-template-columns:repeat(2, 1fr); }
+  .menu{ gap:20px; }
+}
+@media (max-width: 900px){
+  .menu{ display:none; }
+  .nav-panel-inner{ grid-template-columns:1fr 1fr; }
+  .grid-3{ grid-template-columns:1fr 1fr; }
+  .contact-grid{ grid-template-columns:1fr; }
+}
+@media (max-width: 640px){
+  :root{ --header-h:62px; }
+  .container{ width:90%; }
+  .brand-logo{ height:38px; }
+  .nav-panel-inner{ grid-template-columns:1fr; }
+  .hero{ padding:32px 0 40px; }
+  .hero-cta .btn{ flex:1 1 auto; }
+  .section{ padding:48px 0; }
+  .contact{ padding:48px 0; }
+  .grid-3, .grid-4, .compare{ grid-template-columns:1fr; }
+  .form .btn{ align-self:stretch; }
+  .footer-inner{ flex-direction:column; align-items:flex-start; }
+}
+@media (max-width: 380px){
+  .nav-actions .btn-small{ padding:9px 14px; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ transition:none !important; }
+}
+.plain-list{ list-style:none; margin:0; padding:0; }
+
+/* Dugme „Početna“ – povratak na glavnu stranicu */
+.btn-back{
+  background:#fff; color:var(--text); border-color:#d5dbe5;
+}
+.btn-back:hover{ background:#f3f6fb; color:var(--accent); border-color:var(--accent); }
+@media (max-width: 380px){
+  .btn-back{ padding:9px 11px; }
+  .btn-back span{ display:none; }
+}
